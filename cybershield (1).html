@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CyberShield AI — Professional Security Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+<link href="cybershield.css" rel="stylesheet"/>
+</head>
+<body>
+
+<div id="topbar">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+      </svg>
+    </div>
+    Cyber<span>Shield</span>&nbsp;AI
+  </div>
+  <div class="topbar-right">
+    <div class="status-pill"><div class="status-dot"></div>AI ONLINE</div>
+    <button class="btn-sm" onclick="showNotif('Engine v2.0.1 · All 30 modules active · Offline AI')">API Status</button>
+    <button class="btn-sm" onclick="showNotif('CyberShield AI v2.0.1 · Build #4821')">v2.0</button>
+  </div>
+</div>
+
+<div id="sidebar">
+  <div class="sidebar-section">
+    <div class="sidebar-label">Dashboard</div>
+    <div class="sidebar-item active" onclick="setFilter('all')"><span class="sidebar-icon">⊞</span> All Tools <span class="count">30</span></div>
+    <div class="sidebar-item" onclick="setFilter('recon')"><span class="sidebar-icon">◎</span> Reconnaissance <span class="count">6</span></div>
+    <div class="sidebar-item" onclick="setFilter('exploit')"><span class="sidebar-icon">⚡</span> Exploitation <span class="count">6</span></div>
+    <div class="sidebar-item" onclick="setFilter('defense')"><span class="sidebar-icon">⬡</span> Defense <span class="count">7</span></div>
+    <div class="sidebar-item" onclick="setFilter('crypto')"><span class="sidebar-icon">⧫</span> Cryptography <span class="count">6</span></div>
+    <div class="sidebar-item" onclick="setFilter('network')"><span class="sidebar-icon">≋</span> Network <span class="count">5</span></div>
+  </div>
+  <div class="sidebar-section" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+    <div class="sidebar-label">Quick Access</div>
+    <div class="sidebar-item" onclick="openTool(0)"><span class="sidebar-icon">▷</span> Port Scanner</div>
+    <div class="sidebar-item" onclick="openTool(6)"><span class="sidebar-icon">▷</span> SQL Injector</div>
+    <div class="sidebar-item" onclick="openTool(19)"><span class="sidebar-icon">▷</span> Hash Cracker</div>
+    <div class="sidebar-item" onclick="openTool(25)"><span class="sidebar-icon">▷</span> Packet Sniffer</div>
+  </div>
+  <div class="sidebar-section" style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px">
+    <div class="sidebar-label">System</div>
+    <div class="sidebar-item" onclick="showNotif('No active scan sessions')"><span class="sidebar-icon">⌂</span> Sessions</div>
+    <div class="sidebar-item" onclick="showNotif('History cleared')"><span class="sidebar-icon">⊘</span> Clear History</div>
+    <div class="sidebar-item" onclick="openWAFDashboard()" style="color:var(--danger)"><span class="sidebar-icon">🛡</span> AI WAF Monitor</div>
+  </div>
+</div>
+
+<div id="main">
+  <div id="hero">
+    <div class="hero-breadcrumb">ROOT@CYBERSHIELD:~$ <span>./dashboard --all-modules --ai-powered</span></div>
+    <div class="hero-title"><em>Cyber</em>Shield AI</div>
+    <div class="hero-sub">Professional AI-Powered Cybersecurity Suite · 30 Modules · Ethical Use Only</div>
+    <div class="stat-bar">
+      <div class="stat"><div class="stat-val">30</div><div class="stat-lbl">Total Tools</div></div>
+      <div class="stat"><div class="stat-val">5</div><div class="stat-lbl">Categories</div></div>
+      <div class="stat"><div class="stat-val" id="active-count">30</div><div class="stat-lbl">Active View</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--accent2)">Live</div><div class="stat-lbl">AI Status</div></div>
+    </div>
+  </div>
+
+  <div id="toolbar">
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="search" type="text" placeholder="Search 30 tools..." oninput="renderGrid()"/>
+    </div>
+    <div class="filter-chips">
+      <button class="chip a-all" data-cat="all" onclick="setFilter('all')">All (30)</button>
+      <button class="chip" data-cat="recon" onclick="setFilter('recon')">Recon</button>
+      <button class="chip" data-cat="exploit" onclick="setFilter('exploit')">Exploit</button>
+      <button class="chip" data-cat="defense" onclick="setFilter('defense')">Defense</button>
+      <button class="chip" data-cat="crypto" onclick="setFilter('crypto')">Crypto</button>
+      <button class="chip" data-cat="network" onclick="setFilter('network')">Network</button>
+    </div>
+    <div class="view-toggle">
+      <button class="vtbtn active" id="vg" onclick="setView('grid')" title="Grid view">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
+      </button>
+      <button class="vtbtn" id="vl" onclick="setView('list')" title="List view">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="tool-area">
+    <div id="tool-grid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <div class="modal-header">
+      <div class="modal-icon" id="m-icon"></div>
+      <div class="modal-title-wrap">
+        <div class="modal-title" id="m-title"></div>
+        <div class="modal-sub" id="m-sub"></div>
+      </div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-input-area">
+        <div class="input-label">// Target Input</div>
+        <textarea id="tool-input" placeholder="Enter target IP, domain, hash, log data, or query for this tool..."></textarea>
+        <div class="modal-actions">
+          <button class="btn-run" id="run-btn" onclick="runTool()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+            Execute
+          </button>
+          <button class="btn-clear" onclick="clearOutput()">Clear</button>
+        </div>
+      </div>
+      <div class="modal-output-area">
+        <div id="output-box"><span class="output-placeholder">// Awaiting input. Enter your target and click Execute to run the analysis.</span></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-disclaimer"><span>⚠</span> Authorized use only. Unauthorized access is illegal.</div>
+      <div style="font-family:var(--font-mono);font-size:10px;color:var(--text3)" id="m-id"></div>
+    </div>
+  </div>
+</div>
+
+<div id="notif"><span>✓</span><span id="notif-text"></span></div>
+
+<!-- WAF MODAL -->
+<div id="waf-overlay" onclick="if(event.target===this)this.classList.remove('open')" style="position:fixed;inset:0;background:rgba(2,8,16,.95);z-index:300;display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);padding:20px">
+  <div style="background:var(--surface);border:1px solid var(--danger);border-radius:12px;width:100%;max-width:800px;display:flex;flex-direction:column;box-shadow:0 0 50px rgba(255,59,92,.15)">
+    <div style="padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:40px;height:40px;background:rgba(255,59,92,.1);border:1px solid var(--danger);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--danger);font-size:20px">🛡</div>
+        <div>
+          <div style="font-family:var(--font-head);font-size:18px;font-weight:800;color:var(--danger);letter-spacing:1px">AI CYBER WAF</div>
+          <div style="font-size:11px;color:var(--text2)">Dual-Engine Zero-Day & OWASP Prevention</div>
+        </div>
+      </div>
+      <button onclick="document.getElementById('waf-overlay').classList.remove('open')" class="modal-close">✕</button>
+    </div>
+    
+    <div style="padding:24px;display:flex;flex-direction:column;gap:16px">
+      <div>
+        <div class="input-label">// Test WAF Engine (Enter Payload)</div>
+        <div style="display:flex;gap:10px">
+          <input type="text" id="waf-input" placeholder="e.g. ' OR 1=1-- or <script>alert(1)</script>" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font-mono);font-size:13px;padding:10px 14px;outline:none" onkeydown="if(event.key==='Enter')testWAF()">
+          <button onclick="testWAF()" class="btn-run" style="background:var(--danger);color:#fff;border:none">Intercept Request</button>
+        </div>
+      </div>
+      
+      <div style="background:#020508;border:1px solid var(--border2);border-radius:6px;min-height:200px;padding:16px;font-family:var(--font-mono);font-size:12px;color:var(--text2);overflow-y:auto;max-height:400px" id="waf-log">
+        <span style="color:var(--text3)">// WAF Live Console Ready...</span><br>
+        <span style="color:var(--text3)">// Waiting for incoming requests...</span><br>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="owasp-waf.js"></script>
+<script src="cybershield.js"></script>
+</body>
+</html>
